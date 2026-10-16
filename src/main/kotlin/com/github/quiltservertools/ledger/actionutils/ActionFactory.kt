@@ -7,7 +7,9 @@ import com.github.quiltservertools.ledger.actions.BlockPlaceActionType
 import com.github.quiltservertools.ledger.actions.EntityChangeActionType
 import com.github.quiltservertools.ledger.actions.EntityDismountActionType
 import com.github.quiltservertools.ledger.actions.EntityKillActionType
+import com.github.quiltservertools.ledger.actions.EntityLeashActionType
 import com.github.quiltservertools.ledger.actions.EntityMountActionType
+import com.github.quiltservertools.ledger.actions.EntityUnleashActionType
 import com.github.quiltservertools.ledger.actions.ItemBreakActionType
 import com.github.quiltservertools.ledger.actions.ItemDespawnActionType
 import com.github.quiltservertools.ledger.actions.ItemDropActionType
@@ -306,6 +308,25 @@ object ActionFactory {
 
         if (entityActor is Player) {
             action.sourceProfile = entityActor.nameAndId()
+        }
+
+        return action
+    }
+
+    fun entityLeashAction(entity: Entity, fencePos: BlockPos, attached: Boolean, player: Player?): ActionType {
+        val action = if (attached) EntityLeashActionType() else EntityUnleashActionType()
+
+        action.pos = fencePos
+        action.world = entity.level().dimension().identifier()
+        action.objectIdentifier = BuiltInRegistries.ENTITY_TYPE.getKey(entity.type)
+        action.oldObjectIdentifier = action.objectIdentifier
+        action.objectState = entity.createNbt().toString()
+
+        if (player != null) {
+            action.sourceName = Sources.PLAYER
+            action.sourceProfile = player.nameAndId()
+        } else {
+            action.sourceName = Sources.BROKE
         }
 
         return action

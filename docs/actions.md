@@ -15,3 +15,5 @@ These are the currently logged action types:
 - entity-killed
 - entity-mount
 - entity-dismount
+- entity-leash
+- entity-unleash

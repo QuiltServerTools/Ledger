@@ -3,6 +3,7 @@ package com.github.quiltservertools.ledger.listeners
 import com.github.quiltservertools.ledger.Ledger
 import com.github.quiltservertools.ledger.actionutils.ActionFactory
 import com.github.quiltservertools.ledger.callbacks.EntityDismountCallback
+import com.github.quiltservertools.ledger.callbacks.EntityLeashCallback
 import com.github.quiltservertools.ledger.callbacks.EntityMountCallback
 import com.github.quiltservertools.ledger.callbacks.ItemBreakCallback
 import com.github.quiltservertools.ledger.callbacks.ItemDropCallback
@@ -48,6 +49,7 @@ fun registerPlayerListeners() {
     ItemBreakCallback.EVENT.register(::onItemBreak)
     ItemRenameCallback.EVENT.register(::onItemRename)
     EntityMountCallback.EVENT.register(::onEntityMount)
+    EntityLeashCallback.EVENT.register(::onEntityLeash)
     EntityDismountCallback.EVENT.register(::onEntityDismount)
 }
 
@@ -125,6 +127,10 @@ private fun onItemPickUp(entity: ItemEntity, player: Player) {
 
 private fun onItemDrop(entity: ItemEntity, playerOrGolem: LivingEntity) {
     ActionQueueService.addToQueue(ActionFactory.itemDropAction(entity, playerOrGolem))
+}
+
+private fun onEntityLeash(entity: Entity, fencePos: BlockPos, attached: Boolean, player: Player?) {
+    ActionQueueService.addToQueue(ActionFactory.entityLeashAction(entity, fencePos, attached, player))
 }
 
 private fun onEntityMount(entity: Entity, playerEntity: Player) {
