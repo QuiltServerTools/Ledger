@@ -59,6 +59,11 @@
     "text.ledger.action.item-rename": "umbenannt",
     "text.ledger.action.entity-leash": "angebunden",
     "text.ledger.action.entity-unleash": "losgebunden",
+    "text.ledger.action.player-hit": "schlug",
+    "text.ledger.action.totem-pop": "poppte das Totem von",
+    "text.ledger.hit.damage": "Schaden: %s",
+    "text.ledger.hit.weapon": "Waffe: %s",
+    "text.ledger.hit.projectile": "Projektil: %s",
     "text.ledger.action.entity-kill": "getötet",
 
     "text.ledger.network.protocols_mismatched": "Keine passende Protokoll-Version: Client-Mod ist Ledger Protokoll-Version %d und die Client Version ist %d",

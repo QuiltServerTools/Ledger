@@ -17,3 +17,5 @@ These are the currently logged action types:
 - entity-dismount
 - entity-leash
 - entity-unleash
+- player-hit
+- totem-pop

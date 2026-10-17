@@ -41,6 +41,8 @@ object ActionRegistry {
         registerActionType { EntityMountActionType() }
         registerActionType { EntityLeashActionType() }
         registerActionType { EntityUnleashActionType() }
+        registerActionType { PlayerHitActionType() }
+        registerActionType { TotemPopActionType() }
         registerActionType { EntityDismountActionType() }
     }
 

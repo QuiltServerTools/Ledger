@@ -9,6 +9,8 @@ import com.github.quiltservertools.ledger.callbacks.ItemBreakCallback
 import com.github.quiltservertools.ledger.callbacks.ItemDropCallback
 import com.github.quiltservertools.ledger.callbacks.ItemPickUpCallback
 import com.github.quiltservertools.ledger.callbacks.ItemRenameCallback
+import com.github.quiltservertools.ledger.callbacks.PlayerHitCallback
+import com.github.quiltservertools.ledger.callbacks.TotemPopCallback
 import com.github.quiltservertools.ledger.database.ActionQueueService
 import com.github.quiltservertools.ledger.database.DatabaseManager
 import com.github.quiltservertools.ledger.network.Networking.disableNetworking
@@ -27,6 +29,7 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.network.ServerGamePacketListenerImpl
 import net.minecraft.world.InteractionHand
 import net.minecraft.world.InteractionResult
+import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.item.ItemEntity
@@ -50,6 +53,8 @@ fun registerPlayerListeners() {
     ItemRenameCallback.EVENT.register(::onItemRename)
     EntityMountCallback.EVENT.register(::onEntityMount)
     EntityLeashCallback.EVENT.register(::onEntityLeash)
+    PlayerHitCallback.EVENT.register(::onPlayerHit)
+    TotemPopCallback.EVENT.register(::onTotemPop)
     EntityDismountCallback.EVENT.register(::onEntityDismount)
 }
 
@@ -127,6 +132,14 @@ private fun onItemPickUp(entity: ItemEntity, player: Player) {
 
 private fun onItemDrop(entity: ItemEntity, playerOrGolem: LivingEntity) {
     ActionQueueService.addToQueue(ActionFactory.itemDropAction(entity, playerOrGolem))
+}
+
+private fun onPlayerHit(victim: Player, attacker: Player, source: DamageSource, damage: Float) {
+    ActionQueueService.addToQueue(ActionFactory.playerHitAction(victim, attacker, source, damage))
+}
+
+private fun onTotemPop(victim: Player, source: DamageSource) {
+    ActionQueueService.addToQueue(ActionFactory.totemPopAction(victim, source))
 }
 
 private fun onEntityLeash(entity: Entity, fencePos: BlockPos, attached: Boolean, player: Player?) {

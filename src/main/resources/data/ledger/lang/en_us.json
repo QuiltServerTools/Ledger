@@ -70,6 +70,11 @@
     "text.ledger.action.entity-dismount": "dismounted",
     "text.ledger.action.entity-leash": "tied up",
     "text.ledger.action.entity-unleash": "untied",
+    "text.ledger.action.player-hit": "hit",
+    "text.ledger.action.totem-pop": "popped the totem of",
+    "text.ledger.hit.damage": "Damage: %s",
+    "text.ledger.hit.weapon": "Weapon: %s",
+    "text.ledger.hit.projectile": "Projectile: %s",
 
     "text.ledger.parameter.action.description": "Filter by type of performed action.",
     "text.ledger.parameter.after.description": "Filter by time (after the provided time).",
