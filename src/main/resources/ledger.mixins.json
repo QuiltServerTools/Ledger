@@ -55,6 +55,7 @@
         "blocks.FenceGateBlockMixin",
         "blocks.FireBlockMixin",
         "blocks.FlowerPotBlockMixin",
+        "blocks.FlowingFluidMixin",
         "blocks.GrowingPlantBlockMixin",
         "blocks.GrowingPlantHeadBlockMixin",
         "blocks.IceBlockMixin",
