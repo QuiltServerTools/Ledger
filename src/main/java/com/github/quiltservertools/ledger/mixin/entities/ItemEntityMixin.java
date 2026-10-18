@@ -48,6 +48,15 @@ public abstract class ItemEntityMixin extends Entity {
         ItemDestroyCallback.EVENT.invoker().destroy((ItemEntity) (Object) this, source);
     }
 
+    // Falling into the void. ItemEntity doesn't override onBelowWorld, so this adds the override.
+    @Override
+    protected void onBelowWorld() {
+        if (this.level() instanceof ServerLevel level) {
+            ItemDestroyCallback.EVENT.invoker().destroy((ItemEntity) (Object) this, level.damageSources().fellOutOfWorld());
+        }
+        super.onBelowWorld();
+    }
+
     // insertStack modifies the ItemStack instance of the ItemEntity
     // The player may not be able to pick up all items from the stack
     @Inject(method = "playerTouch", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Inventory;add(Lnet/minecraft/world/item/ItemStack;)Z", shift = At.Shift.AFTER))
