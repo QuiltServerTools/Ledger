@@ -12,6 +12,7 @@ import com.github.quiltservertools.ledger.actions.EntityMountActionType
 import com.github.quiltservertools.ledger.actions.EntityUnleashActionType
 import com.github.quiltservertools.ledger.actions.ItemBreakActionType
 import com.github.quiltservertools.ledger.actions.ItemDespawnActionType
+import com.github.quiltservertools.ledger.actions.ItemDestroyActionType
 import com.github.quiltservertools.ledger.actions.ItemDropActionType
 import com.github.quiltservertools.ledger.actions.ItemInsertActionType
 import com.github.quiltservertools.ledger.actions.ItemPickUpActionType
@@ -173,6 +174,23 @@ object ActionFactory {
         setItemData(action, entity.blockPosition(), entity.level(), entity.item, Sources.DESPAWN)
 
         action.oldObjectState = entity.createNbt().toString()
+
+        return action
+    }
+
+    fun itemDestroyAction(entity: ItemEntity, cause: DamageSource): ItemDestroyActionType {
+        val action = ItemDestroyActionType()
+        val destroyer = cause.entity
+
+        val source = when (destroyer) {
+            is Player -> Sources.PLAYER
+            null -> cause.msgId
+            else -> BuiltInRegistries.ENTITY_TYPE.getKey(destroyer.type).path
+        }
+        setItemData(action, entity.blockPosition(), entity.level(), entity.item, source)
+
+        action.oldObjectState = entity.createNbt().toString()
+        if (destroyer is Player) action.sourceProfile = destroyer.nameAndId()
 
         return action
     }

@@ -10,6 +10,7 @@ These are the currently logged action types:
 - item-pick-up
 - item-drop
 - item-despawn
+- item-destroy
 - item-break
 - item-rename
 - entity-killed

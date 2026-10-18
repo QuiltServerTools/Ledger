@@ -55,6 +55,7 @@
     "text.ledger.action.item-insert": "hinzugefügt",
     "text.ledger.action.item-remove": "entfernt",
     "text.ledger.action.item-despawn": "despawnt",
+    "text.ledger.action.item-destroy": "zerstört",
     "text.ledger.action.item-break": "verschlissen",
     "text.ledger.action.item-rename": "umbenannt",
     "text.ledger.action.entity-leash": "angebunden",
