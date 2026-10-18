@@ -15,9 +15,9 @@ import com.github.quiltservertools.ledger.actions.ItemDespawnActionType
 import com.github.quiltservertools.ledger.actions.ItemDestroyActionType
 import com.github.quiltservertools.ledger.actions.ItemDropActionType
 import com.github.quiltservertools.ledger.actions.ItemInsertActionType
+import com.github.quiltservertools.ledger.actions.ItemModifyActionType
 import com.github.quiltservertools.ledger.actions.ItemPickUpActionType
 import com.github.quiltservertools.ledger.actions.ItemRemoveActionType
-import com.github.quiltservertools.ledger.actions.ItemRenameActionType
 import com.github.quiltservertools.ledger.actions.PlayerHitActionType
 import com.github.quiltservertools.ledger.actions.PlayerTargetActionType
 import com.github.quiltservertools.ledger.actions.TotemPopActionType
@@ -211,15 +211,16 @@ object ActionFactory {
         return action
     }
 
-    fun itemRenameAction(
+    fun itemModifyAction(
         player: Player,
         pos: BlockPos,
         oldStack: ItemStack,
         newStack: ItemStack,
-    ): ItemRenameActionType {
-        val action = ItemRenameActionType()
+    ): ItemModifyActionType {
+        val action = ItemModifyActionType()
 
         setItemData(action, pos, player.level(), newStack, Sources.PLAYER)
+        action.oldObjectIdentifier = BuiltInRegistries.ITEM.getKey(oldStack.item)
 
         action.oldObjectState = oldStack.createNbt(player.level().registryAccess()).toString()
         action.sourceProfile = player.nameAndId()

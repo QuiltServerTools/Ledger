@@ -7,8 +7,8 @@ import com.github.quiltservertools.ledger.callbacks.EntityLeashCallback
 import com.github.quiltservertools.ledger.callbacks.EntityMountCallback
 import com.github.quiltservertools.ledger.callbacks.ItemBreakCallback
 import com.github.quiltservertools.ledger.callbacks.ItemDropCallback
+import com.github.quiltservertools.ledger.callbacks.ItemModifyCallback
 import com.github.quiltservertools.ledger.callbacks.ItemPickUpCallback
-import com.github.quiltservertools.ledger.callbacks.ItemRenameCallback
 import com.github.quiltservertools.ledger.callbacks.PlayerHitCallback
 import com.github.quiltservertools.ledger.callbacks.TotemPopCallback
 import com.github.quiltservertools.ledger.database.ActionQueueService
@@ -50,7 +50,7 @@ fun registerPlayerListeners() {
     ItemPickUpCallback.EVENT.register(::onItemPickUp)
     ItemDropCallback.EVENT.register(::onItemDrop)
     ItemBreakCallback.EVENT.register(::onItemBreak)
-    ItemRenameCallback.EVENT.register(::onItemRename)
+    ItemModifyCallback.EVENT.register(::onItemModify)
     EntityMountCallback.EVENT.register(::onEntityMount)
     EntityLeashCallback.EVENT.register(::onEntityLeash)
     PlayerHitCallback.EVENT.register(::onPlayerHit)
@@ -158,6 +158,7 @@ private fun onItemBreak(stack: ItemStack, player: Player) {
     ActionQueueService.addToQueue(ActionFactory.itemBreakAction(stack, player))
 }
 
-private fun onItemRename(player: Player, pos: BlockPos, oldStack: ItemStack, newStack: ItemStack) {
-    ActionQueueService.addToQueue(ActionFactory.itemRenameAction(player, pos, oldStack, newStack))
+private fun onItemModify(player: Player, pos: BlockPos, oldStack: ItemStack, newStack: ItemStack) {
+    if (newStack.isEmpty || ItemStack.isSameItemSameComponents(oldStack, newStack)) return
+    ActionQueueService.addToQueue(ActionFactory.itemModifyAction(player, pos, oldStack, newStack))
 }

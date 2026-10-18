@@ -129,7 +129,20 @@ object DatabaseManager {
                 logWarn("Could not create actions_time index (MySQL 8.0.12+ required if using MySQL): ${e.message}")
             }
         }
+        migrateItemRename()
         logInfo("Tables created")
+    }
+
+    // item-rename was replaced by item-change, which stores its data the same way
+    private fun Transaction.migrateItemRename() {
+        val hasItemChange = Tables.ActionIdentifiers.selectAll()
+            .where { Tables.ActionIdentifiers.actionIdentifier eq "item-change" }
+            .any()
+        if (!hasItemChange) {
+            Tables.ActionIdentifiers.update({ Tables.ActionIdentifiers.actionIdentifier eq "item-rename" }) {
+                it[actionIdentifier] = "item-change"
+            }
+        }
     }
 
     suspend fun setupCache() {

@@ -36,7 +36,7 @@ object ActionRegistry {
         registerActionType { ItemDespawnActionType() }
         registerActionType { ItemDestroyActionType() }
         registerActionType { ItemBreakActionType() }
-        registerActionType { ItemRenameActionType() }
+        registerActionType { ItemModifyActionType() }
         registerActionType { EntityKillActionType() }
         registerActionType { EntityChangeActionType() }
         registerActionType { EntityMountActionType() }

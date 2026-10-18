@@ -12,7 +12,7 @@ These are the currently logged action types:
 - item-despawn
 - item-destroy
 - item-break
-- item-rename
+- item-change
 - entity-killed
 - entity-mount
 - entity-dismount
