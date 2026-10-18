@@ -35,6 +35,7 @@ public abstract class LeashFenceKnotEntityMixin {
         for (Leashable leashable : Leashable.leashableLeashedTo(knot)) {
             EntityLeashCallback.EVENT.invoker().leash(
                     (Entity) leashable,
+                    knot,
                     knot.getPos(),
                     false,
                     breaker instanceof Player player ? player : null

@@ -31,6 +31,7 @@ import net.minecraft.world.damagesource.DamageSource
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.animal.golem.CopperGolem
+import net.minecraft.world.entity.decoration.LeashFenceKnotEntity
 import net.minecraft.world.entity.item.ItemEntity
 import net.minecraft.world.entity.player.Player
 import net.minecraft.world.item.ItemStack
@@ -335,14 +336,23 @@ object ActionFactory {
         return action
     }
 
-    fun entityLeashAction(entity: Entity, fencePos: BlockPos, attached: Boolean, player: Player?): ActionType {
+    fun entityLeashAction(
+        entity: Entity,
+        holder: Entity,
+        pos: BlockPos,
+        attached: Boolean,
+        player: Player?,
+    ): ActionType {
         val action = if (attached) EntityLeashActionType() else EntityUnleashActionType()
 
-        action.pos = fencePos
+        action.pos = pos
         action.world = entity.level().dimension().identifier()
         action.objectIdentifier = BuiltInRegistries.ENTITY_TYPE.getKey(entity.type)
         action.oldObjectIdentifier = action.objectIdentifier
         action.objectState = entity.createNbt().toString()
+        if (holder !is LeashFenceKnotEntity) {
+            action.extraData = BuiltInRegistries.ENTITY_TYPE.getKey(holder.type).toString()
+        }
 
         if (player != null) {
             action.sourceName = Sources.PLAYER

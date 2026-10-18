@@ -62,6 +62,8 @@
     "text.ledger.item_change.patterns": "Muster geändert",
     "text.ledger.action.entity-leash": "angebunden",
     "text.ledger.action.entity-unleash": "losgebunden",
+    "text.ledger.leash.to": "an",
+    "text.ledger.leash.from": "von",
     "text.ledger.action.player-hit": "schlug",
     "text.ledger.action.totem-pop": "poppte das Totem von",
     "text.ledger.hit.damage": "Schaden: %s",

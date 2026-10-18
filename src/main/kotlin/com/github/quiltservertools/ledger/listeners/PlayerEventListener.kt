@@ -142,8 +142,8 @@ private fun onTotemPop(victim: Player, source: DamageSource) {
     ActionQueueService.addToQueue(ActionFactory.totemPopAction(victim, source))
 }
 
-private fun onEntityLeash(entity: Entity, fencePos: BlockPos, attached: Boolean, player: Player?) {
-    ActionQueueService.addToQueue(ActionFactory.entityLeashAction(entity, fencePos, attached, player))
+private fun onEntityLeash(entity: Entity, holder: Entity, pos: BlockPos, attached: Boolean, player: Player?) {
+    ActionQueueService.addToQueue(ActionFactory.entityLeashAction(entity, holder, pos, attached, player))
 }
 
 private fun onEntityMount(entity: Entity, playerEntity: Player) {

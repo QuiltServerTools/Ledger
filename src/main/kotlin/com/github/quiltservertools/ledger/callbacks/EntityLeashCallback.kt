@@ -8,19 +8,20 @@ import net.minecraft.world.entity.player.Player
 
 fun interface EntityLeashCallback {
     /**
-     * [entity] was tied to ([attached]) or untied from the fence at [fencePos]. [player] is null when
-     * no player caused it, e.g. when the fence was removed.
+     * [entity] was tied to ([attached]) or untied from [holder], a fence knot or another entity such as
+     * a happy ghast. [pos] is the fence position or the holder's position. [player] is null when no
+     * player caused it, e.g. when the fence was removed.
      */
-    fun leash(entity: Entity, fencePos: BlockPos, attached: Boolean, player: Player?)
+    fun leash(entity: Entity, holder: Entity, pos: BlockPos, attached: Boolean, player: Player?)
 
     companion object {
         @JvmField
         val EVENT: Event<EntityLeashCallback> = EventFactory.createArrayBacked(
             EntityLeashCallback::class.java,
         ) { listeners ->
-            EntityLeashCallback { entity, fencePos, attached, player ->
+            EntityLeashCallback { entity, holder, pos, attached, player ->
                 for (listener in listeners) {
-                    listener.leash(entity, fencePos, attached, player)
+                    listener.leash(entity, holder, pos, attached, player)
                 }
             }
         }
