@@ -70,7 +70,7 @@ class EntityChangeActionType : AbstractActionType() {
             },
         )
 
-        val stack = getStack(source.registryAccess())
+        val stack = getStack(source.server.registryAccess())
         if (!stack.isEmpty) {
             text.append(
                 Component.literal(" ").append(Component.translatable("text.ledger.action_message.with")).append(" "),

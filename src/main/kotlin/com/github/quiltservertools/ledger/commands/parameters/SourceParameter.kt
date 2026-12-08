@@ -5,8 +5,7 @@ import com.mojang.brigadier.StringReader
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
-import net.minecraft.commands.CommandSourceStack
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import java.util.concurrent.CompletableFuture
 
 class SourceParameter : SimpleParameter<String>() {
@@ -21,17 +20,14 @@ class SourceParameter : SimpleParameter<String>() {
     }
 
     override fun getSuggestions(
-        context: CommandContext<CommandSourceStack>,
+        context: CommandContext<out SuggestionContext>,
         builder: SuggestionsBuilder,
     ): CompletableFuture<Suggestions> {
-        val stringReader = StringReader(builder.input)
-        stringReader.cursor = builder.start
-
-        val sources = context.source.onlinePlayerNames
+        val sources = context.source.onlinePlayerNames().toMutableList()
         DatabaseManager.getKnownSources().forEach {
             sources.add("@$it")
         }
-        return SharedSuggestionProvider.suggest(
+        return SuggestionContext.suggest(
             sources,
             builder,
         )

@@ -16,7 +16,7 @@ import net.minecraft.server.level.ServerPlayer
 object TeleportCommand : BuildableCommand {
     private const val BLOCK_CENTER_OFFSET = 0.5
     override fun build(): LiteralNode = Commands.literal("tp")
-        .requires(Permissions.require("ledger.commands.tp", CommandConsts.PERMISSION_LEVEL))
+        .requires(CommandConsts.requirePermission("ledger.commands.tp"))
         .then(
             Commands.argument("world", DimensionArgument.dimension())
                 .then(
@@ -42,7 +42,7 @@ object TeleportCommand : BuildableCommand {
     }
 
     fun teleport(player: ServerPlayer, world: ServerLevel, pos: BlockPos) {
-        if (!Permissions.check(player, "ledger.commands.tp", CommandConsts.PERMISSION_LEVEL)) return
+        if (!Permissions.check(player, "ledger.commands.tp")) return
 
         val x = pos.x.toDouble() + BLOCK_CENTER_OFFSET
         val z = pos.z.toDouble() + BLOCK_CENTER_OFFSET

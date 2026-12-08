@@ -6,8 +6,7 @@ import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.exceptions.CommandSyntaxException
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
-import net.minecraft.commands.CommandSourceStack
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import java.util.concurrent.CompletableFuture
 
 private const val MAX_SIZE = 9
@@ -31,13 +30,13 @@ class RangeParameter : SimpleParameter<Int?>() {
     }
 
     override fun getSuggestions(
-        context: CommandContext<CommandSourceStack>,
+        context: CommandContext<out SuggestionContext>,
         builder: SuggestionsBuilder,
     ): CompletableFuture<Suggestions> {
         val remaining = builder.remaining.lowercase()
         val reader = StringReader(remaining)
 
-        SharedSuggestionProvider.suggest(listOf(GLOBAL), builder)
+        SuggestionContext.suggest(listOf(GLOBAL), builder)
         var suggestNumber = false
         try {
             reader.readInt()
