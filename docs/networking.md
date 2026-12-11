@@ -6,9 +6,14 @@ Ledger supports numerous custom packets for interacting with supported client mo
 
 The information on this page is applicable for Ledger Networking version 3, which is the version in Ledger versions `1.3.0` and later
 
+## Permissions
+
+The `ledger:networking` permission is required to interact with Ledger over the networking API. There is no fallback to a permission level: you **must** explicitly give players this permission to be able to use Ledger's functionality over the networking API.
+
+Each packet also requires the permissions that the corresponding command does, but note that this does have fallback to permission level.
+
 ## Packet Types
 
-The server will not respond to packets unless the player has the correct permissions, which is `ledger.networking` and the relevant command permission
 
 #### Notation
 Types shown here are the Java variable types. They have the equivalent value (if applicable) in Kotlin when used in Ledger's internal code
@@ -62,7 +67,7 @@ Mod NBT should contain the following:
 
 - Mod ID (`modid`) [`String`] : Mod identifier of the mod
 
-- Protocol version (`protocol_version`) [`int`] : Ledger protocol version
+- Protocol version (`protocol_version`) [`int`] : Ledger protocol version (currently 3)
 
 ### Purge Packet
 
