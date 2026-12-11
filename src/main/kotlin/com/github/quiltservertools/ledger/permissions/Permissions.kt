@@ -1,5 +1,6 @@
 package com.github.quiltservertools.ledger.permissions
 
+import com.github.quiltservertools.ledger.Ledger.MOD_ID
 import com.github.quiltservertools.ledger.config.SearchSpec
 import com.github.quiltservertools.ledger.config.config
 import net.fabricmc.fabric.api.permission.v1.PermissionPredicates
@@ -9,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer
 import net.minecraft.server.permissions.PermissionLevel
 import java.util.function.Predicate
 
-private const val NAMESPACE = "ledger"
 val DEFAULT_PERMISSION_LEVEL = PermissionLevel.ADMINS
 
 enum class Permissions(
@@ -18,7 +18,7 @@ enum class Permissions(
 ) {
     ROOT(commandIdentifier("root")),
     INSPECT(commandIdentifier("inspect")),
-    NETWORKING(Identifier.fromNamespaceAndPath(NAMESPACE, "networking")),
+    NETWORKING(Identifier.fromNamespaceAndPath(MOD_ID, "networking")),
     PLAYER(commandIdentifier("player")),
     PREVIEW(commandIdentifier("preview")),
     PURGE(commandIdentifier("purge"), PermissionLevel.byId(config[SearchSpec.purgePermissionLevel])),
@@ -38,4 +38,4 @@ enum class Permissions(
     }
 }
 
-private fun commandIdentifier(name: String) = Identifier.fromNamespaceAndPath(NAMESPACE, "command/$name")
+private fun commandIdentifier(name: String) = Identifier.fromNamespaceAndPath(MOD_ID, "command/$name")
