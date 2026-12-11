@@ -33,9 +33,17 @@ object ActionRegistry {
         registerActionType { ItemRemoveActionType() }
         registerActionType { ItemPickUpActionType() }
         registerActionType { ItemDropActionType() }
+        registerActionType { ItemDespawnActionType() }
+        registerActionType { ItemDestroyActionType() }
+        registerActionType { ItemBreakActionType() }
+        registerActionType { ItemModifyActionType() }
         registerActionType { EntityKillActionType() }
         registerActionType { EntityChangeActionType() }
         registerActionType { EntityMountActionType() }
+        registerActionType { EntityLeashActionType() }
+        registerActionType { EntityUnleashActionType() }
+        registerActionType { PlayerHitActionType() }
+        registerActionType { TotemPopActionType() }
         registerActionType { EntityDismountActionType() }
     }
 
