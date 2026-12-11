@@ -10,7 +10,8 @@ import net.minecraft.resources.Identifier
 import java.util.concurrent.CompletableFuture
 
 class DimensionParameter : SimpleParameter<Identifier>() {
-    override fun parse(stringReader: StringReader): Identifier = DimensionArgument.dimension().parse(stringReader)
+    override fun parse(stringReader: StringReader): Identifier =
+        DimensionArgument.dimension().parse(stringReader).identifier()
 
     override fun getSuggestions(
         context: CommandContext<CommandSourceStack>,

@@ -7,7 +7,7 @@ import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import net.minecraft.commands.CommandSourceStack
-import net.minecraft.commands.SharedSuggestionProvider
+import net.minecraft.commands.suggestions.SuggestionContext
 import java.util.concurrent.CompletableFuture
 
 class ActionParameter : SimpleParameter<String>() {
@@ -17,7 +17,7 @@ class ActionParameter : SimpleParameter<String>() {
     ): CompletableFuture<Suggestions> {
         val types = ActionRegistry.getTypes()
         // Need to check equality to catch null
-        return SharedSuggestionProvider.suggest(
+        return SuggestionContext.suggest(
             types,
             builder,
         )

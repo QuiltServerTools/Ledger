@@ -6,7 +6,8 @@ import com.github.quiltservertools.ledger.utility.Sources;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.core.dispenser.DefaultDispenseItemBehavior;
+import net.minecraft.core.dispenser.DispenseBehavior;
+import net.minecraft.core.dispenser.FillBucketDispenseBehavior;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.core.dispenser.BlockSource;
 import net.minecraft.core.BlockPos;
@@ -15,8 +16,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Mixin(targets = "net.minecraft.core.dispenser.DispenseItemBehavior$4")
-public abstract class BucketDispenserBehaviorMixin extends DefaultDispenseItemBehavior {
+@Mixin(FillBucketDispenseBehavior.class)
+public abstract class BucketDispenserBehaviorMixin {
 
     @Inject(
             method = "execute",
@@ -26,7 +27,7 @@ public abstract class BucketDispenserBehaviorMixin extends DefaultDispenseItemBe
                     shift = At.Shift.AFTER
             )
     )
-    private void logFluidPickup(BlockSource pointer, ItemStack stack, CallbackInfoReturnable<ItemStack> cir, @Local(argsOnly = true) ItemStack itemStack, @Local BlockPos pos, @Local BlockState blockState) {
+    private void logFluidPickup(BlockSource pointer, ItemStack stack, CallbackInfoReturnable<DispenseBehavior.DispenseResult> cir, @Local(argsOnly = true) ItemStack itemStack, @Local BlockPos pos, @Local BlockState blockState) {
         var world = pointer.level();
         if (!itemStack.isEmpty()) {
             if (!blockState.getFluidState().isEmpty() || blockState.is(Blocks.POWDER_SNOW)) {

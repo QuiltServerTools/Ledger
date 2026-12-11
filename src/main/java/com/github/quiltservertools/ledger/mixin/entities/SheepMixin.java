@@ -31,4 +31,17 @@ public abstract class SheepMixin {
         LivingEntity entity = (LivingEntity) (Object) this;
         EntityModifyCallback.EVENT.invoker().modify(player.level(), entity.blockPosition(), oldEntityTags, entity, null, player, Sources.SHEAR);
     }
+
+    // Since 26.4 sheep are dyed in Sheep#mobInteract instead of DyeItem#interactLivingEntity.
+    @Inject(method = "mobInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/sheep/Sheep;setColor(Lnet/minecraft/world/item/DyeColor;)V"))
+    private void ledgerLogOldEntityDye(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        oldEntityTags = NbtUtils.INSTANCE.createNbt(entity);
+    }
+
+    @Inject(method = "mobInteract", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/animal/sheep/Sheep;setColor(Lnet/minecraft/world/item/DyeColor;)V", shift = At.Shift.AFTER))
+    private void ledgerSheepDye(Player player, InteractionHand hand, CallbackInfoReturnable<InteractionResult> cir) {
+        LivingEntity entity = (LivingEntity) (Object) this;
+        EntityModifyCallback.EVENT.invoker().modify(player.level(), entity.blockPosition(), oldEntityTags, entity, player.getItemInHand(hand), player, Sources.DYE);
+    }
 }
