@@ -6,6 +6,7 @@ import com.github.quiltservertools.ledger.actionutils.ActionSearchParams
 import com.github.quiltservertools.ledger.commands.BuildableCommand
 import com.github.quiltservertools.ledger.commands.CommandConsts
 import com.github.quiltservertools.ledger.commands.arguments.SearchParamArgument
+import com.github.quiltservertools.ledger.commands.requirePermission
 import com.github.quiltservertools.ledger.database.DatabaseManager
 import com.github.quiltservertools.ledger.utility.Context
 import com.github.quiltservertools.ledger.utility.LiteralNode
@@ -22,7 +23,7 @@ import kotlin.time.ExperimentalTime
 
 object RollbackCommand : BuildableCommand {
     override fun build(): LiteralNode = Commands.literal("rollback")
-        .requires(Permissions.require("ledger.commands.rollback", CommandConsts.PERMISSION_LEVEL))
+        .requires(requirePermission("ledger.commands.rollback", CommandConsts.PERMISSION_LEVEL))
         .then(
             SearchParamArgument.argument("params")
                 .executes { rollback(it, SearchParamArgument.get(it, "params")) },

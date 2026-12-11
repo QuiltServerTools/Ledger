@@ -2,6 +2,7 @@ package com.github.quiltservertools.ledger.commands.subcommands
 
 import com.github.quiltservertools.ledger.commands.BuildableCommand
 import com.github.quiltservertools.ledger.commands.CommandConsts
+import com.github.quiltservertools.ledger.commands.requirePermission
 import com.github.quiltservertools.ledger.utility.Context
 import com.github.quiltservertools.ledger.utility.LiteralNode
 import me.lucko.fabric.api.permissions.v0.Permissions
@@ -16,7 +17,7 @@ import net.minecraft.server.level.ServerPlayer
 object TeleportCommand : BuildableCommand {
     private const val BLOCK_CENTER_OFFSET = 0.5
     override fun build(): LiteralNode = Commands.literal("tp")
-        .requires(Permissions.require("ledger.commands.tp", CommandConsts.PERMISSION_LEVEL))
+        .requires(requirePermission("ledger.commands.tp", CommandConsts.PERMISSION_LEVEL))
         .then(
             Commands.argument("world", DimensionArgument.dimension())
                 .then(
