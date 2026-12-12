@@ -10,11 +10,16 @@
     "aliases": []
   },
   {
-    "version": "1.3.25",
-    "title": "1.3.25",
+    "version": "1.3.26",
+    "title": "1.3.26",
     "aliases": [
       "latest"
     ]
+  },
+  {
+    "version": "1.3.25",
+    "title": "1.3.25",
+    "aliases": []
   },
   {
     "version": "1.3.24",
