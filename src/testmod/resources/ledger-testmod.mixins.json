@@ -1,9 +1,9 @@
 {
   "required": true,
   "package": "com.github.quiltservertools.ledger.testmod.mixin",
-  "compatibilityLevel": "JAVA_16",
+  "compatibilityLevel": "JAVA_25",
   "client": [
-    "ClientPlayerInteractionManagerMixin"
+    "MultiPlayerGameModeMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -6,18 +6,18 @@ import com.github.quiltservertools.ledger.database.DatabaseManager
 import com.github.quiltservertools.ledger.utility.LiteralNode
 import com.github.quiltservertools.ledger.utility.MessageUtils
 import com.github.quiltservertools.ledger.utility.TextColorPallet
-import com.mojang.brigadier.arguments.IntegerArgumentType
 import kotlinx.coroutines.launch
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands.argument
 import net.minecraft.commands.Commands.literal
+import net.minecraft.commands.arguments.IntegerArgument
 import net.minecraft.network.chat.Component
 
 object PageCommand : BuildableCommand {
     override fun build(): LiteralNode = literal("page")
         .then(
-            argument("page", IntegerArgumentType.integer(1))
-                .executes { page(it.source, IntegerArgumentType.getInteger(it, "page")) },
+            argument("page", IntegerArgument.integer(1))
+                .executes { page(it.source, IntegerArgument.getInteger(it, "page")) },
         )
         .build()
 
@@ -37,8 +37,8 @@ object PageCommand : BuildableCommand {
                     source,
                     results,
                     Component.translatable(
-                        "text.ledger.header.search"
-                    ).setStyle(TextColorPallet.primary)
+                        "text.ledger.header.search",
+                    ).setStyle(TextColorPallet.primary),
                 )
             }
 

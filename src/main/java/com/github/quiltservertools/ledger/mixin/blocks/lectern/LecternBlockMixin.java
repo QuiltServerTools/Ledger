@@ -20,11 +20,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(LecternBlock.class)
 public class LecternBlockMixin {
-    @Inject(method = "placeBook", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/Level;playSound(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/sounds/SoundEvent;Lnet/minecraft/sounds/SoundSource;FF)V"))
+    @Inject(method = "placeBook", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/block/LecternBlock;resetBookState(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Z)V", shift = At.Shift.AFTER))
     private static void logPutBook(LivingEntity user, Level world, BlockPos pos, BlockState state, ItemStack stack, CallbackInfo ci) {
-        LecternBlockEntity blockEntity = (LecternBlockEntity) world.getBlockEntity(pos);
-        if (blockEntity == null) return;
-        ItemInsertCallback.EVENT.invoker().insert(blockEntity.getBook(), pos, (ServerLevel) world, Sources.PLAYER, (ServerPlayer) user);
+        if (world instanceof ServerLevel serverLevel && user instanceof ServerPlayer player
+                && world.getBlockEntity(pos) instanceof LecternBlockEntity lectern) {
+            ItemInsertCallback.EVENT.invoker().insert(lectern.getBook(), pos, serverLevel, Sources.PLAYER, player);
+        }
     }
 
     @Inject(method = "openScreen", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;openMenu(Lnet/minecraft/world/MenuProvider;)Ljava/util/OptionalInt;"))

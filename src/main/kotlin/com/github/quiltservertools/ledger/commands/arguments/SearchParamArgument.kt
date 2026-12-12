@@ -13,7 +13,6 @@ import com.github.quiltservertools.ledger.utility.Negatable
 import com.google.common.collect.HashMultimap
 import com.mojang.brigadier.LiteralMessage
 import com.mojang.brigadier.StringReader
-import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.exceptions.CommandSyntaxException
@@ -22,6 +21,9 @@ import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
+import net.minecraft.commands.arguments.StringArgument
+import net.minecraft.commands.suggestions.SuggestionContext
+import net.minecraft.commands.suggestions.SuggestionProviders
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Vec3i
 import net.minecraft.network.chat.Component
@@ -46,43 +48,43 @@ object SearchParamArgument {
     }
 
     fun argument(name: String): RequiredArgumentBuilder<CommandSourceStack, String> {
-        return Commands.argument(name, StringArgumentType.greedyString())
-            .suggests { context, builder ->
-                val input = builder.input
-                val lastSpaceIndex = input.lastIndexOf(' ')
-                val inputArr = input.toCharArray()
-                var lastColonIndex = -1
-                for (i in inputArr.indices.reversed()) {
-                    val c = inputArr[i]
-                    if (c == ':') {
-                        lastColonIndex = i
-                    } else if (lastColonIndex != -1 && c == ' ') {
-                        break
-                    }
+        val suggestions = SuggestionProviders.serverOnly { _, context, builder ->
+            val input = builder.input
+            val lastSpaceIndex = input.lastIndexOf(' ')
+            val inputArr = input.toCharArray()
+            var lastColonIndex = -1
+            for (i in inputArr.indices.reversed()) {
+                val c = inputArr[i]
+                if (c == ':') {
+                    lastColonIndex = i
+                } else if (lastColonIndex != -1 && c == ' ') {
+                    break
                 }
-                if (lastColonIndex == -1) {
-                    val offsetBuilder = builder.createOffset(lastSpaceIndex + 1)
-                    builder.add(suggestCriteria(offsetBuilder))
-                } else {
-                    val spaceSplit = input.substring(0, lastColonIndex).split(" ").toTypedArray()
-                    val criterion = spaceSplit[spaceSplit.size - 1]
-                    val criteriaArg = input.substring(lastColonIndex + 1)
-                    return@suggests if (!paramSuggesters.containsKey(criterion)) {
-                        builder.buildFuture()
-                    } else {
-                        val suggester = paramSuggesters[criterion]
-                        val remaining = suggester!!.getRemaining(criteriaArg)
-                        if (remaining > 0) {
-                            val offsetBuilder = builder.createOffset(input.length - remaining + 1)
-                            suggestCriteria(offsetBuilder).buildFuture()
-                        } else {
-                            val offsetBuilder = builder.createOffset(lastColonIndex + 1)
-                            suggester.listSuggestions(context, offsetBuilder)
-                        }
-                    }
-                }
-                return@suggests builder.buildFuture()
             }
+            if (lastColonIndex == -1) {
+                val offsetBuilder = builder.createOffset(lastSpaceIndex + 1)
+                builder.add(suggestCriteria(offsetBuilder))
+            } else {
+                val spaceSplit = input.substring(0, lastColonIndex).split(" ").toTypedArray()
+                val criterion = spaceSplit[spaceSplit.size - 1]
+                val criteriaArg = input.substring(lastColonIndex + 1)
+                return@serverOnly if (!paramSuggesters.containsKey(criterion)) {
+                    builder.buildFuture()
+                } else {
+                    val suggester = paramSuggesters[criterion]
+                    val remaining = suggester!!.getRemaining(criteriaArg)
+                    if (remaining > 0) {
+                        val offsetBuilder = builder.createOffset(input.length - remaining + 1)
+                        suggestCriteria(offsetBuilder).buildFuture()
+                    } else {
+                        val offsetBuilder = builder.createOffset(lastColonIndex + 1)
+                        suggester.listSuggestions(context, offsetBuilder)
+                    }
+                }
+            }
+            builder.buildFuture()
+        }
+        return Commands.argument(name, StringArgument.greedyString()).suggests(suggestions)
     }
 
     @Suppress("UNCHECKED_CAST")
@@ -201,7 +203,7 @@ object SearchParamArgument {
     }
 
     fun get(context: CommandContext<CommandSourceStack>, name: String): ActionSearchParams {
-        val input = StringArgumentType.getString(context, name)
+        val input = StringArgument.getString(context, name)
         return get(input, context.source)
     }
 
@@ -218,7 +220,7 @@ object SearchParamArgument {
     private open class Parameter<T>(private val parameter: SimpleParameter<T>) {
 
         open fun listSuggestions(
-            context: CommandContext<CommandSourceStack>,
+            context: CommandContext<out SuggestionContext>,
             builder: SuggestionsBuilder,
         ): CompletableFuture<Suggestions> = try {
             parameter.getSuggestions(context, builder)
@@ -242,7 +244,7 @@ object SearchParamArgument {
 
     private class NegatableParameter<T>(parameter: SimpleParameter<T>) : Parameter<T>(parameter) {
         override fun listSuggestions(
-            context: CommandContext<CommandSourceStack>,
+            context: CommandContext<out SuggestionContext>,
             builder: SuggestionsBuilder,
         ): CompletableFuture<Suggestions> {
             val builder = if (builder.remaining.startsWith("!")) builder.createOffset(builder.start + 1) else builder

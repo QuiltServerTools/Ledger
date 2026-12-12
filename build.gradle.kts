@@ -93,6 +93,10 @@ tasks {
         inputs.property("id", modId)
         inputs.property("name", modName)
         inputs.property("version", version)
+        inputs.property("fabricLoader", libs.versions.fabric.loader)
+        inputs.property("fabricApi", libs.versions.fabric.api)
+        inputs.property("fabricKotlin", libs.versions.fabric.kotlin)
+        inputs.property("minecraft", libs.versions.minecraft)
 
         filesMatching("fabric.mod.json") {
             expand(
@@ -100,6 +104,7 @@ tasks {
                     "id" to modId,
                     "version" to version,
                     "name" to modName,
+                    "fabricLoader" to libs.versions.fabric.loader.get(),
                     "fabricApi" to libs.versions.fabric.api.get(),
                     "fabricKotlin" to libs.versions.fabric.kotlin.get(),
                     "minecraft" to libs.versions.minecraft.get(),

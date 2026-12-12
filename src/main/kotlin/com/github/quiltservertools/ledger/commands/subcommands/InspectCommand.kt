@@ -8,7 +8,6 @@ import com.github.quiltservertools.ledger.utility.inspectBlock
 import com.github.quiltservertools.ledger.utility.inspectOff
 import com.github.quiltservertools.ledger.utility.inspectOn
 import com.github.quiltservertools.ledger.utility.isInspecting
-import me.lucko.fabric.api.permissions.v0.Permissions
 import net.minecraft.commands.Commands.argument
 import net.minecraft.commands.Commands.literal
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument
@@ -16,7 +15,7 @@ import net.minecraft.core.BlockPos
 
 object InspectCommand : BuildableCommand {
     override fun build(): LiteralNode = literal("inspect")
-        .requires(Permissions.require("ledger.commands.inspect", CommandConsts.PERMISSION_LEVEL))
+        .requires(CommandConsts.requirePermission("ledger.commands.inspect"))
         .executes { toggleInspect(it) }
         .then(
             literal("on")

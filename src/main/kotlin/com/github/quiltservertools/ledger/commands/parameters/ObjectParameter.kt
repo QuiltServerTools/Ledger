@@ -4,9 +4,8 @@ import com.mojang.brigadier.StringReader
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
-import net.minecraft.commands.CommandSourceStack
-import net.minecraft.commands.SharedSuggestionProvider
 import net.minecraft.commands.arguments.IdentifierArgument
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.core.registries.Registries
 import net.minecraft.resources.Identifier
@@ -52,10 +51,10 @@ class ObjectParameter : SimpleParameter<List<Identifier>>() {
     }
 
     override fun getSuggestions(
-        context: CommandContext<CommandSourceStack>,
+        context: CommandContext<out SuggestionContext>,
         builder: SuggestionsBuilder,
     ): CompletableFuture<Suggestions> = if (builder.remaining.startsWith("#")) {
-        SharedSuggestionProvider.suggestResource(
+        SuggestionContext.suggestResource(
             mutableListOf<Identifier>().apply {
                 addAll(BuiltInRegistries.BLOCK.tags.map { it.key().location }.toList())
                 addAll(BuiltInRegistries.ITEM.tags.map { it.key().location }.toList())
@@ -64,7 +63,7 @@ class ObjectParameter : SimpleParameter<List<Identifier>>() {
             builder.createOffset(builder.start + 1),
         )
     } else {
-        SharedSuggestionProvider.suggestResource(
+        SuggestionContext.suggestResource(
             identifiers,
             builder,
         )

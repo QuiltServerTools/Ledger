@@ -11,7 +11,6 @@ import com.github.quiltservertools.ledger.utility.TextColorPallet
 import com.github.quiltservertools.ledger.utility.literal
 import com.github.quiltservertools.ledger.utility.translate
 import kotlinx.coroutines.launch
-import me.lucko.fabric.api.permissions.v0.Permissions
 import net.fabricmc.loader.api.FabricLoader
 import net.fabricmc.loader.api.SemanticVersion
 import net.minecraft.commands.Commands
@@ -21,7 +20,7 @@ import java.net.URI
 
 object StatusCommand : BuildableCommand {
     override fun build(): LiteralNode = Commands.literal("status")
-        .requires(Permissions.require("ledger.commands.status", CommandConsts.PERMISSION_LEVEL))
+        .requires(CommandConsts.requirePermission("ledger.commands.status"))
         .executes { status(it) }
         .build()
 
