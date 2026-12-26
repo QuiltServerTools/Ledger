@@ -67,12 +67,16 @@ public abstract class AbstractContainerMenuMixin implements HandlerWithContext {
     @Inject(method = "removed", at = @At(value = "RETURN"))
     private void ledgerCloseScreenLogChanges(Player player, CallbackInfo ci) {
         if (!player.level().isClientSide() && pos != null) {
-            for (var pair : changedStacks.keySet()) {
+            // Mods can change a component value in place, which changes the hash of its key
+            Map<ItemData, Integer> mergedStacks = new HashMap<>();
+            changedStacks.forEach((item, count) -> mergedStacks.merge(item, count, Integer::sum));
+            for (var entry : mergedStacks.entrySet()) {
+                var pair = entry.getKey();
                 ItemStack stack = new ItemStack(BuiltInRegistries.ITEM.wrapAsHolder(pair.getItem()), 1, pair.getChanges());
                 if (stack.isEmpty()) {
                     continue;
                 }
-                int count = changedStacks.get(pair);
+                int count = entry.getValue();
                 int countAbs = Math.abs(count);
                 List<ItemStack> splitStacks = new ArrayList<>();
                 while (countAbs > 0) {
