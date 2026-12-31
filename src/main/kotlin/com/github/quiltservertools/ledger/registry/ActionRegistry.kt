@@ -35,6 +35,7 @@ object ActionRegistry {
         registerActionType { ItemDropActionType() }
         registerActionType { EntityKillActionType() }
         registerActionType { EntityChangeActionType() }
+        registerActionType { EntityPlaceActionType() }
         registerActionType { EntityMountActionType() }
         registerActionType { EntityDismountActionType() }
     }

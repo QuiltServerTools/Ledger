@@ -16,6 +16,7 @@
         "CompoundContainerMixin",
         "ContainersMixin",
         "CopperGolemGiveMixin",
+        "EndCrystalItemMixin",
         "FillCommandMixin",
         "FlintAndSteelItemMixin",
         "FrostWalkerEnchantmentMixin",

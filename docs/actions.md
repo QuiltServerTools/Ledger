@@ -8,5 +8,6 @@ These are the currently logged action types:
 - item-insert
 - item-remove
 - entity-killed
+- entity-place
 - entity-mount
 - entity-dismount
