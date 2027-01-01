@@ -74,6 +74,7 @@ const val MAX_QUERY_RETRIES = 10
 const val MIN_RETRY_DELAY = 1000L
 const val MAX_RETRY_DELAY = 300_000L
 private const val MAX_EXTRA_DATA_BYTES = 65_535
+private const val UNKNOWN_PLAYER_UUID_CHARS = 8
 
 object DatabaseManager {
 
@@ -510,7 +511,7 @@ object DatabaseManager {
             this[Tables.Actions.blockState] = action.objectState
             this[Tables.Actions.oldBlockState] = action.oldObjectState
             this[Tables.Actions.sourceName] = getOrCreateSourceId(action.sourceName)
-            this[Tables.Actions.sourcePlayer] = action.sourceProfile?.let { getOrCreatePlayerId(it.id) }
+            this[Tables.Actions.sourcePlayer] = action.sourceProfile?.let { getOrCreatePlayerId(it) }
             this[Tables.Actions.extraData] = action.extraData
         }
     }
@@ -622,8 +623,23 @@ object DatabaseManager {
         ].id.value.also { cache.put(obj!!, it) }
     }
 
-    private fun getOrCreatePlayerId(playerId: UUID): Int =
-        getOrCreateObjectId(playerId, cache.playerKeys, Tables.Player, Tables.Players, Tables.Players.playerId)
+    /**
+     * Unlike the other id tables, [Tables.Players] needs a name besides its key. Actions can be written
+     * before [insertOrUpdatePlayer] has registered the player, e.g. when draining the queue on shutdown.
+     */
+    private fun getOrCreatePlayerId(profile: NameAndId): Int {
+        getPlayerId(profile.id)?.let { return it }
+
+        val name = profile.name.ifBlank { "unknown_${profile.id.toString().take(UNKNOWN_PLAYER_UUID_CHARS)}" }
+            .take(MAX_PLAYER_NAME_LENGTH)
+        val id = Tables.Player.new {
+            this.playerId = profile.id
+            this.playerName = name
+        }.id.value
+        cache.playerKeys[profile.id] = id
+        cache.playernameKeys.forcePut(name, id)
+        return id
+    }
 
     private fun getOrCreateSourceId(source: String): Int =
         getOrCreateObjectId(source, cache.sourceKeys, Tables.Source, Tables.Sources, Tables.Sources.name)
