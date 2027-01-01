@@ -1,9 +1,8 @@
 package com.github.quiltservertools.ledger.commands.parameters
 
 import com.mojang.brigadier.StringReader
-import com.mojang.brigadier.suggestion.SuggestionProvider
-import net.minecraft.commands.CommandSourceStack
+import net.minecraft.commands.suggestions.SuggestionContext
 
-abstract class SimpleParameter<T> : SuggestionProvider<CommandSourceStack> {
+abstract class SimpleParameter<T> : SuggestionContext.Provider {
     abstract fun parse(stringReader: StringReader): T
 }

@@ -4,7 +4,6 @@ import com.mojang.brigadier.StringReader
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
-import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.arguments.IdentifierArgument
 import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.core.registries.BuiltInRegistries
@@ -52,7 +51,7 @@ class ObjectParameter : SimpleParameter<List<Identifier>>() {
     }
 
     override fun getSuggestions(
-        context: CommandContext<CommandSourceStack>,
+        context: CommandContext<out SuggestionContext>,
         builder: SuggestionsBuilder,
     ): CompletableFuture<Suggestions> = if (builder.remaining.startsWith("#")) {
         SuggestionContext.suggestResource(

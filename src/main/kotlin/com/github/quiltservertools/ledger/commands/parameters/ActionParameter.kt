@@ -6,13 +6,12 @@ import com.mojang.brigadier.arguments.StringArgumentType
 import com.mojang.brigadier.context.CommandContext
 import com.mojang.brigadier.suggestion.Suggestions
 import com.mojang.brigadier.suggestion.SuggestionsBuilder
-import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.suggestions.SuggestionContext
 import java.util.concurrent.CompletableFuture
 
 class ActionParameter : SimpleParameter<String>() {
     override fun getSuggestions(
-        context: CommandContext<CommandSourceStack>,
+        context: CommandContext<out SuggestionContext>,
         builder: SuggestionsBuilder,
     ): CompletableFuture<Suggestions> {
         val types = ActionRegistry.getTypes()

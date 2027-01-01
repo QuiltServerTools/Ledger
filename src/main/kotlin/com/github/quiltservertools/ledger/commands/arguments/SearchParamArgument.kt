@@ -22,6 +22,7 @@ import com.mojang.brigadier.suggestion.SuggestionsBuilder
 import net.minecraft.commands.CommandSourceStack
 import net.minecraft.commands.Commands
 import net.minecraft.commands.arguments.StringArgument
+import net.minecraft.commands.suggestions.SuggestionContext
 import net.minecraft.commands.suggestions.SuggestionProviders
 import net.minecraft.core.BlockPos
 import net.minecraft.core.Vec3i
@@ -47,17 +48,17 @@ object SearchParamArgument {
     }
 
     // Since 26.4 Brigadier only accepts suggestion providers wrapped by SuggestionProviders.
-    @Suppress("UNCHECKED_CAST")
+    // While suggesting, the source is a SuggestionContext and never a CommandSourceStack.
     fun argument(name: String): RequiredArgumentBuilder<CommandSourceStack, String> =
         Commands.argument(name, StringArgument.greedyString())
             .suggests(
                 SuggestionProviders.serverOnly { _, context, builder ->
-                    suggestParams(context as CommandContext<CommandSourceStack>, builder)
+                    suggestParams(context, builder)
                 },
             )
 
     private fun suggestParams(
-        context: CommandContext<CommandSourceStack>,
+        context: CommandContext<out SuggestionContext>,
         builder: SuggestionsBuilder,
     ): CompletableFuture<Suggestions> {
         val input = builder.input
@@ -229,7 +230,7 @@ object SearchParamArgument {
     private open class Parameter<T>(private val parameter: SimpleParameter<T>) {
 
         open fun listSuggestions(
-            context: CommandContext<CommandSourceStack>,
+            context: CommandContext<out SuggestionContext>,
             builder: SuggestionsBuilder,
         ): CompletableFuture<Suggestions> = try {
             parameter.getSuggestions(context, builder)
@@ -253,7 +254,7 @@ object SearchParamArgument {
 
     private class NegatableParameter<T>(parameter: SimpleParameter<T>) : Parameter<T>(parameter) {
         override fun listSuggestions(
-            context: CommandContext<CommandSourceStack>,
+            context: CommandContext<out SuggestionContext>,
             builder: SuggestionsBuilder,
         ): CompletableFuture<Suggestions> {
             val builder = if (builder.remaining.startsWith("!")) builder.createOffset(builder.start + 1) else builder
