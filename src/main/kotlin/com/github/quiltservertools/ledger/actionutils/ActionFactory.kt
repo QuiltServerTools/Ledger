@@ -8,6 +8,7 @@ import com.github.quiltservertools.ledger.actions.EntityChangeActionType
 import com.github.quiltservertools.ledger.actions.EntityDismountActionType
 import com.github.quiltservertools.ledger.actions.EntityKillActionType
 import com.github.quiltservertools.ledger.actions.EntityMountActionType
+import com.github.quiltservertools.ledger.actions.EntityPlaceActionType
 import com.github.quiltservertools.ledger.actions.ItemDropActionType
 import com.github.quiltservertools.ledger.actions.ItemInsertActionType
 import com.github.quiltservertools.ledger.actions.ItemPickUpActionType
@@ -227,6 +228,22 @@ object ActionFactory {
         setEntityData(action, pos, world, entity, source)
         return action
     }
+
+    fun entityPlaceAction(
+        world: Level,
+        pos: BlockPos,
+        entity: Entity,
+        source: String,
+        player: Player? = null,
+    ): EntityPlaceActionType {
+        val action = EntityPlaceActionType()
+        setEntityData(action, pos, world, entity, source)
+        action.sourceProfile = player?.nameAndId()
+        return action
+    }
+
+    fun entityPlaceAction(world: Level, pos: BlockPos, entity: Entity, player: Player): EntityPlaceActionType =
+        entityPlaceAction(world, pos, entity, Sources.PLAYER, player)
 
     private fun setEntityData(action: ActionType, pos: BlockPos, world: Level, entity: Entity, source: String) {
         action.pos = pos

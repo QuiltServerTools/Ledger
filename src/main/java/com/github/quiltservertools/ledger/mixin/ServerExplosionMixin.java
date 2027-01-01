@@ -49,6 +49,8 @@ public abstract class ServerExplosionMixin {
         LivingEntity entity;
         if (this.source instanceof PlayerCausable playerCausable && playerCausable.getCausingPlayer() != null) {
             entity = playerCausable.getCausingPlayer();
+        } else if (getIndirectSourceEntity() instanceof PlayerCausable playerCausable && playerCausable.getCausingPlayer() != null) {
+            entity = playerCausable.getCausingPlayer();
         } else {
             entity = getIndirectSourceEntity();
         }
